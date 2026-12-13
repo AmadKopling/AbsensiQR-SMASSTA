@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\OperatorController;
 
 // Halaman utama
 Route::redirect('/', '/login');
@@ -50,7 +51,7 @@ Route::middleware(['auth', 'role:operator'])
     ->group(function () {
 
         Route::get('/operator', [
-            AuthController::class, 'dashboard'
+            OperatorController::class, 'index'
         ])->name('operator.dashboard');
 
     });
