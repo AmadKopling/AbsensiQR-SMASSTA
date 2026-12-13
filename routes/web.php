@@ -3,10 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 
-// Halaman utama sementara
+// Halaman utama
 Route::redirect('/', '/login');
 
-// Halaman untuk pengguna yang belum login
+// Halaman login
 Route::middleware('guest')->group(function () {
 
     Route::get('/login', [
@@ -20,15 +20,47 @@ Route::middleware('guest')->group(function () {
 
 });
 
-// Halaman untuk pengguna yang sudah login
+// Pengguna yang sudah login
 Route::middleware('auth')->group(function () {
 
-    Route::get('/dashboard', [
-        AuthController::class, 'dashboard'
-    ])->name('dashboard');
+    // Mengarahkan pengguna sesuai peran
+    Route::get('/dashboard', function () {
 
+        if (auth()->user()->isOperator()) {
+            return redirect()->route('operator.dashboard');
+        }
+
+        if (auth()->user()->isSiswa()) {
+            return redirect()->route('siswa.dashboard');
+        }
+
+        abort(403);
+
+    })->name('dashboard');
+
+    // Logout
     Route::post('/logout', [
         AuthController::class, 'logout'
     ])->name('logout');
 
 });
+
+// Halaman khusus operator
+Route::middleware(['auth', 'role:operator'])
+    ->group(function () {
+
+        Route::get('/operator', [
+            AuthController::class, 'dashboard'
+        ])->name('operator.dashboard');
+
+    });
+
+// Halaman khusus siswa
+Route::middleware(['auth', 'role:siswa'])
+    ->group(function () {
+
+        Route::get('/siswa', [
+            AuthController::class, 'dashboard'
+        ])->name('siswa.dashboard');
+
+    });
