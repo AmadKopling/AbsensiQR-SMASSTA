@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\OperatorController;
+use App\Http\Controllers\SiswaController;
 
 // Halaman utama
 Route::redirect('/', '/login');
@@ -53,6 +54,11 @@ Route::middleware(['auth', 'role:operator'])
         Route::get('/operator', [
             OperatorController::class, 'index'
         ])->name('operator.dashboard');
+
+        // Menyimpan akun siswa baru
+        Route::post('/operator/siswa', [
+            SiswaController::class, 'store'
+        ])->name('operator.siswa.store');
 
     });
 
