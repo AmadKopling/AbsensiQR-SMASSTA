@@ -110,7 +110,54 @@
 
         </label>
 
+        <label class="mode-option">
+
+            <input type="radio"
+                   name="direction"
+                   value="Izin keluar">
+
+            Izin Keluar
+
+        </label>
+
+        <label class="mode-option">
+
+            <input type="radio"
+                   name="direction"
+                   value="Kembali ke sekolah">
+
+            Kembali ke Sekolah
+
+        </label>
+
     </div>
+
+</section>
+
+<!-- Form alasan izin -->
+
+<section class="panel permit-panel"
+         id="permitFields"
+         hidden>
+
+    <h2>Alasan Izin Keluar</h2>
+
+    <p>
+        Masukkan keperluan siswa sebelum memindai QR Code.
+    </p>
+
+    <label for="reason">
+        Alasan izin
+    </label>
+
+    <textarea id="reason"
+              rows="4"
+              maxlength="250"
+              placeholder="Contoh: Mengambil buku yang tertinggal di rumah"></textarea>
+
+    <small>
+        Durasi maksimal izin {{ $settings->minutes }} menit.
+    </small>
 
 </section>
 
@@ -230,6 +277,16 @@
                 <div class="identity">
                     <span>Keterlambatan</span>
                     <strong id="lateMinutes"></strong>
+                </div>
+
+                <div class="identity" id="reasonRow" hidden>
+                    <span>Alasan Izin</span>
+                    <strong id="permitReason"></strong>
+                </div>
+
+                <div class="identity" id="deadlineRow" hidden>
+                    <span>Batas Kembali</span>
+                    <strong id="permitDeadline"></strong>
                 </div>
 
             </div>

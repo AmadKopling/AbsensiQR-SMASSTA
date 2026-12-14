@@ -374,3 +374,67 @@ button:disabled {
         width: 100%;
     }
 }
+/* Form izin keluar sementara */
+
+.permit-panel {
+    margin-bottom: 22px;
+    border-left: 5px solid #d97706;
+    background: #fffdf7;
+}
+
+.permit-panel label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #92400e;
+}
+
+.permit-panel textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e5d4ae;
+    border-radius: 10px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+.permit-panel textarea:focus {
+    border-color: #d97706;
+    box-shadow: 0 0 0 3px rgba(217,119,6,0.10);
+}
+
+.permit-panel small {
+    display: block;
+    color: #b45309;
+    margin-top: 10px;
+}
+
+#permitReason {
+    color: #92400e;
+    overflow-wrap: anywhere;
+}
+
+#permitDeadline {
+    color: #b45309;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+
+    .mode-options {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .mode-option {
+        min-width: 0;
+    }
+}

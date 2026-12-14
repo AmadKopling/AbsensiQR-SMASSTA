@@ -114,6 +114,9 @@ async function verifyQR(token) {
 
                 body: JSON.stringify({
                     token: token,
+
+                    reason: document.getElementById('reason')
+                        .value.trim(),
                     direction: document.querySelector(
                         'input[name="direction"]:checked'
                     ).value
@@ -152,6 +155,41 @@ async function verifyQR(token) {
             .textContent = data.direction === 'Masuk'
                 ? data.terlambat + ' menit'
                 : '-';
+
+        // Menampilkan keterlambatan kembali
+
+        if (data.direction === 'Kembali ke sekolah') {
+
+            document.getElementById('lateMinutes')
+                .textContent = data.terlambat + ' menit';
+
+        }
+
+        // Menampilkan alasan izin
+
+        const reasonRow = document.getElementById('reasonRow');
+
+        const deadlineRow = document.getElementById('deadlineRow');
+
+        reasonRow.hidden = !data.alasan;
+
+        deadlineRow.hidden = !data.batas_kembali;
+
+        document.getElementById('permitReason')
+            .textContent = data.alasan || '-';
+
+        document.getElementById('permitDeadline')
+            .textContent = data.batas_kembali
+                ? data.batas_kembali + ' WITA'
+                : '-';
+
+        // Mengosongkan alasan setelah berhasil disimpan
+
+        if (data.direction === 'Izin keluar') {
+
+            document.getElementById('reason').value = '';
+
+        }
 
         resultBox.hidden = false;
 
@@ -382,3 +420,37 @@ fileInput.addEventListener('change', async function () {
 // Memastikan kamera berhenti saat keluar halaman
 
 window.addEventListener('pagehide', stopCamera);
+// Pengaturan mode izin keluar
+
+const permitFields = document.getElementById('permitFields');
+
+const reasonInput = document.getElementById('reason');
+
+const modeInputs = document.querySelectorAll(
+    'input[name="direction"]'
+);
+
+function updatePermitFields() {
+
+    const mode = document.querySelector(
+        'input[name="direction"]:checked'
+    ).value;
+
+    permitFields.hidden = mode !== 'Izin keluar';
+
+    if (mode !== 'Izin keluar') {
+        reasonInput.value = '';
+    }
+
+    resultBox.hidden = true;
+
+    showStatus('Mode ' + mode + ' dipilih.');
+}
+
+modeInputs.forEach(input => {
+
+    input.addEventListener('change', updatePermitFields);
+
+});
+
+updatePermitFields();
