@@ -102,7 +102,7 @@ async function verifyQR(token) {
     try {
 
         const response = await fetch(
-            '/operator/scanner/verify',
+            '/operator/absensi',
             {
                 method: 'POST',
 
@@ -113,7 +113,10 @@ async function verifyQR(token) {
                 },
 
                 body: JSON.stringify({
-                    token: token
+                    token: token,
+                    direction: document.querySelector(
+                        'input[name="direction"]:checked'
+                    ).value
                 })
             }
         );
@@ -142,10 +145,18 @@ async function verifyQR(token) {
         document.getElementById('scanTime')
             .textContent = data.waktu + ' WITA';
 
+        document.getElementById('attendanceStatus')
+            .textContent = data.status;
+
+        document.getElementById('lateMinutes')
+            .textContent = data.direction === 'Masuk'
+                ? data.terlambat + ' menit'
+                : '-';
+
         resultBox.hidden = false;
 
         showStatus(
-            'QR Code berhasil dikenali.',
+            data.message + ' ' + data.status,
             'success'
         );
 

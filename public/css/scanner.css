@@ -308,3 +308,69 @@ button:disabled {
         min-height: 220px;
     }
 }
+/* Pilihan mode absensi */
+
+.mode-panel {
+    margin-bottom: 22px;
+}
+
+.mode-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.mode-option {
+    flex: 1;
+    min-width: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px;
+    border: 2px solid #dce5df;
+    background: #f8faf9;
+    color: #374151;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mode-option:hover {
+    border-color: #198754;
+    background: #effaf3;
+}
+
+.mode-option:has(input:checked) {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #16a34a;
+}
+
+.mode-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: #166534;
+}
+
+#attendanceStatus {
+    color: #166534;
+}
+
+#lateMinutes {
+    color: #b45309;
+}
+
+@media (max-width: 600px) {
+
+    .mode-options {
+        flex-direction: column;
+    }
+
+    .mode-option {
+        width: 100%;
+    }
+}

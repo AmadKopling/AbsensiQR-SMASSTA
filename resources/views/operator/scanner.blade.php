@@ -77,7 +77,44 @@
 
     </div>
 
-    <div class="scanner-grid">
+    <!-- Pilihan mode absensi -->
+
+<section class="panel mode-panel">
+
+    <h2>Mode Absensi</h2>
+
+    <p>
+        Pilih jenis absensi sebelum melakukan pemindaian.
+    </p>
+
+    <div class="mode-options">
+
+        <label class="mode-option">
+
+            <input type="radio"
+                   name="direction"
+                   value="Masuk"
+                   checked>
+
+            Absensi Masuk
+
+        </label>
+
+        <label class="mode-option">
+
+            <input type="radio"
+                   name="direction"
+                   value="Keluar">
+
+            Absensi Pulang
+
+        </label>
+
+    </div>
+
+</section>
+
+<div class="scanner-grid">
 
         <!-- Scanner kamera -->
 
@@ -184,6 +221,146 @@
                 <div class="identity">
                     <span>Waktu Scan</span>
                     <strong id="scanTime"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Status Absensi</span>
+                    <strong id="attendanceStatus"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Keterlambatan</span>
+                    <strong id="lateMinutes"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Status Absensi</span>
+                    <strong id="attendanceStatus"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Keterlambatan</span>
+                    <strong id="lateMinutes"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Status Absensi</span>
+                    <strong id="attendanceStatus"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Keterlambatan</span>
+                    <strong id="lateMinutes"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Status Absensi</span>
+                    <strong id="attendanceStatus"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Keterlambatan</span>
+                    <strong id="lateMinutes"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Status Absensi</span>
+                    <strong id="attendanceStatus"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Keterlambatan</span>
+                    <strong id="lateMinutes"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Status Absensi</span>
+                    <strong id="attendanceStatus"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Keterlambatan</span>
+                    <strong id="lateMinutes"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Status Absensi</span>
+                    <strong id="attendanceStatus"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Keterlambatan</span>
+                    <strong id="lateMinutes"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Status Absensi</span>
+                    <strong id="attendanceStatus"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Keterlambatan</span>
+                    <strong id="lateMinutes"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Status Absensi</span>
+                    <strong id="attendanceStatus"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Keterlambatan</span>
+                    <strong id="lateMinutes"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Status Absensi</span>
+                    <strong id="attendanceStatus"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Keterlambatan</span>
+                    <strong id="lateMinutes"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Status Absensi</span>
+                    <strong id="attendanceStatus"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Keterlambatan</span>
+                    <strong id="lateMinutes"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Status Absensi</span>
+                    <strong id="attendanceStatus"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Keterlambatan</span>
+                    <strong id="lateMinutes"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Status Absensi</span>
+                    <strong id="attendanceStatus"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Keterlambatan</span>
+                    <strong id="lateMinutes"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Status Absensi</span>
+                    <strong id="attendanceStatus"></strong>
+                </div>
+
+                <div class="identity">
+                    <span>Keterlambatan</span>
+                    <strong id="lateMinutes"></strong>
                 </div>
 
             </div>

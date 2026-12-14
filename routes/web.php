@@ -105,3 +105,17 @@ Route::middleware(['auth', 'role:operator'])
           ->name('operator.scanner.verify');
 
     });
+    // ======================================
+// ABSENSI MASUK DAN PULANG SISWA
+// ======================================
+
+Route::middleware(['auth', 'role:operator'])
+    ->group(function () {
+
+        Route::post('/operator/absensi', [
+            \App\Http\Controllers\AttendanceController::class,
+            'store'
+        ])->middleware('throttle:60,1')
+          ->name('operator.absensi.store');
+
+    });
