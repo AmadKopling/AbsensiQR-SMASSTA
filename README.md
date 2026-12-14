@@ -1,66 +1,172 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# GerbangSiswa - AbsensiQR SMASSTA
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem Informasi Absensi Masuk dan Keluar Siswa Berbasis QR Code
+SMA Negeri 1 Sungai Tabuk.
 
-## About Laravel
+## Deskripsi Proyek
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+GerbangSiswa merupakan aplikasi berbasis website yang dikembangkan
+untuk membantu proses pencatatan kehadiran siswa menggunakan
+teknologi QR Code.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Aplikasi ini dirancang untuk mempermudah pengelolaan data siswa,
+pencatatan waktu kedatangan dan kepulangan, serta pemantauan
+kehadiran siswa oleh orang tua.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Anggota Kelompok
 
-## Learning Laravel
+| No | Nama | Tanggung Jawab |
+|---|---|---|
+| 1 | Erik Bastian | Database, autentikasi, dashboard operator, pengelolaan siswa dan QR Code |
+| 2 | Said Alwi | Pemindai QR Code, absensi masuk dan keluar serta perizinan siswa |
+| 3 | Rafi Nur Pratama | Pemantauan orang tua, riwayat absensi dan laporan kehadiran |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Fitur Aplikasi
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### Manajemen Pengguna
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Login dan logout.
+- Hak akses berdasarkan peran pengguna.
+- Pendaftaran akun siswa.
+- Validasi NIS.
+- Pencarian siswa.
+- Filter berdasarkan kelas.
+- Statistik data siswa.
 
-## Laravel Sponsors
+### Kartu QR Code
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- Pembuatan token QR unik secara otomatis.
+- Pembuatan PIN keluarga.
+- Kartu identitas digital siswa.
+- Download QR Code dalam format PNG.
+- Pembatasan akses kartu berdasarkan pengguna.
 
-### Premium Partners
+### Fitur dalam Pengembangan
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+- Pemindaian QR Code menggunakan kamera.
+- Pencatatan absensi masuk dan pulang.
+- Pencatatan izin keluar sementara.
+- Pemantauan kehadiran oleh orang tua.
+- Riwayat absensi siswa.
+- Rekapitulasi kehadiran.
+- Ekspor laporan ke Excel.
 
-## Contributing
+## Teknologi yang Digunakan
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Teknologi | Kegunaan |
+|---|---|
+| Laravel 12 | Framework backend |
+| PHP | Bahasa pemrograman backend |
+| SQLite | Database |
+| Blade | Template halaman |
+| HTML | Struktur halaman |
+| CSS | Desain antarmuka |
+| JavaScript | Interaksi halaman |
+| QRCode Generator | Pembuatan QR Code |
+| Git dan GitHub | Pengelolaan versi dan kolaborasi |
 
-## Code of Conduct
+## Persyaratan Sistem
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- PHP 8.5 sesuai lingkungan pengembangan
+- Composer
+- Git
+- Ekstensi PDO SQLite
+- Visual Studio Code
+- Web browser
 
-## Security Vulnerabilities
+## Panduan Instalasi
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Panduan berikut digunakan untuk instalasi baru melalui PowerShell.
 
-## License
+### 1. Clone repository
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+git clone https://github.com/bastianerik429/AbsensiQR-SMASSTA.git
+```
+
+### 2. Masuk ke folder project
+
+```bash
+cd AbsensiQR-SMASSTA
+```
+
+### 3. Instal dependency Laravel
+
+```bash
+composer install
+```
+
+### 4. Membuat file environment
+
+```powershell
+Copy-Item .env.example .env
+```
+
+### 5. Membuat application key
+
+```bash
+php artisan key:generate
+```
+
+### 6. Konfigurasi database
+
+Pastikan file .env menggunakan konfigurasi berikut.
+
+```env
+DB_CONNECTION=sqlite
+```
+
+Buat database SQLite apabila belum tersedia.
+
+```powershell
+if (!(Test-Path database/database.sqlite)) {
+    New-Item -ItemType File database/database.sqlite
+}
+```
+
+### 7. Menjalankan migration dan seeder
+
+```bash
+php artisan migrate --seed
+```
+
+### 8. Menjalankan aplikasi
+
+```bash
+php artisan serve
+```
+
+Buka aplikasi melalui browser.
+
+http://127.0.0.1:8000
+
+## Keamanan Data
+
+- Kata sandi pengguna disimpan menggunakan hashing.
+- PIN keluarga menggunakan hashing dan enkripsi.
+- Token QR dibuat secara acak untuk setiap siswa.
+- Hak akses halaman dibatasi menggunakan middleware.
+- File environment dan database lokal tidak disertakan
+  dalam repository.
+
+## Pembagian Branch
+
+| Branch | Pengembangan |
+|---|---|
+| main | Versi utama aplikasi |
+| fitur/operator | Pengelolaan operator dan siswa |
+| fitur/absensi | Rencana pengembangan absensi QR |
+| fitur/monitoring | Rencana pengembangan monitoring dan laporan |
+
+## Tujuan Pengembangan
+
+- Mempermudah pencatatan kehadiran siswa.
+- Mengurangi penggunaan absensi manual.
+- Membantu sekolah mengelola data kehadiran.
+- Mempermudah orang tua memantau kehadiran anak.
+- Meningkatkan efisiensi pengelolaan administrasi sekolah.
+
+## Status Proyek
+
+Dalam tahap pengembangan untuk keperluan simulasi tugas
+proyek akhir mata kuliah.
