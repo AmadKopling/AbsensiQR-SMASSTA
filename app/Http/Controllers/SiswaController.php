@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Crypt;
 
 class SiswaController extends Controller
 {
@@ -61,6 +63,15 @@ class SiswaController extends Controller
 
         // Menyimpan token QR siswa
         $siswa->qr_token = $qrToken;
+
+        // Membuat PIN keluarga 6 digit secara otomatis
+        $familyPin = (string) random_int(100000, 999999);
+
+        // Menyimpan PIN dalam bentuk hash untuk verifikasi
+        $siswa->family_pin = Hash::make($familyPin);
+
+        // Menyimpan PIN terenkripsi agar dapat dilihat operator
+        $siswa->family_pin_encrypted = Crypt::encryptString($familyPin);
 
         // Menyimpan data ke database
         $siswa->save();
