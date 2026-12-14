@@ -52,6 +52,16 @@ class SiswaController extends Controller
 
         $siswa->role = 'siswa';
 
+        // Membuat token QR unik untuk setiap siswa
+        do {
+            $qrToken = 'GS-' . bin2hex(random_bytes(20));
+        } while (
+            User::where('qr_token', $qrToken)->exists()
+        );
+
+        // Menyimpan token QR siswa
+        $siswa->qr_token = $qrToken;
+
         // Menyimpan data ke database
         $siswa->save();
 
