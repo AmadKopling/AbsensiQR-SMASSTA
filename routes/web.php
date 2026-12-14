@@ -71,3 +71,16 @@ Route::middleware(['auth', 'role:siswa'])
         ])->name('siswa.dashboard');
 
     });
+// Kartu QR khusus operator
+Route::middleware(['auth', 'role:operator'])->group(function () {
+    Route::get('/operator/siswa/{id}/kartu', [
+        \App\Http\Controllers\KartuSiswaController::class, 'show'
+    ])->whereNumber('id')->name('operator.siswa.kartu');
+});
+
+// Kartu QR khusus siswa
+Route::middleware(['auth', 'role:siswa'])->group(function () {
+    Route::get('/siswa/kartu', [
+        \App\Http\Controllers\KartuSiswaController::class, 'myCard'
+    ])->name('siswa.kartu');
+});
