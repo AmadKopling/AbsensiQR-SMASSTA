@@ -85,7 +85,22 @@
 
         </section>
 
-        <!-- Informasi khusus operator -->
+        <!-- Tombol download QR Code -->
+
+<div class="download-section">
+
+    <button type="button"
+            id="downloadQR"
+            class="btn-download"
+            disabled>
+
+        ↓ Download QR Code
+
+    </button>
+
+</div>
+
+<!-- Informasi khusus operator -->
         @if ($isOperator)
 
             <section class="pin-box">
@@ -166,6 +181,30 @@
 
         canvas.hidden = false;
         message.hidden = true;
+
+        // Mengaktifkan tombol download QR
+        const downloadButton = document.getElementById('downloadQR');
+
+        downloadButton.disabled = false;
+
+        // Proses download gambar PNG
+        downloadButton.addEventListener('click', function () {
+
+            const link = document.createElement('a');
+
+            const nis = @json($siswa->username);
+
+            link.download = 'QR-GerbangSiswa-' + nis + '.png';
+
+            link.href = canvas.toDataURL('image/png');
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            link.remove();
+
+        });
 
     } catch (error) {
         message.textContent = 'QR Code gagal dibuat.';
