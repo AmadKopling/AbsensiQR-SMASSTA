@@ -16,6 +16,23 @@ class SiswaController extends Controller
             'nis' => 'required|digits_between:1,30|unique:users,username',
             'class_name' => 'required|string|max:30',
             'password' => 'required|string|min:8|max:64',
+        ], [
+            'name.required' => 'Nama siswa wajib diisi.',
+            'name.string' => 'Nama siswa harus berupa teks.',
+            'name.max' => 'Nama siswa maksimal 80 karakter.',
+
+            'nis.required' => 'NIS wajib diisi.',
+            'nis.digits_between' => 'NIS harus berupa angka dengan panjang 1–30 digit.',
+            'nis.unique' => 'NIS sudah terdaftar.',
+
+            'class_name.required' => 'Kelas wajib diisi.',
+            'class_name.string' => 'Kelas harus berupa teks.',
+            'class_name.max' => 'Nama kelas maksimal 30 karakter.',
+
+            'password.required' => 'Kata sandi wajib diisi.',
+            'password.string' => 'Kata sandi harus berupa teks.',
+            'password.min' => 'Kata sandi minimal 8 karakter.',
+            'password.max' => 'Kata sandi maksimal 64 karakter.',
         ]);
 
         // Membuat objek siswa
