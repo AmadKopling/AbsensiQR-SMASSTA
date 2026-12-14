@@ -84,3 +84,38 @@ Route::middleware(['auth', 'role:siswa'])->group(function () {
         \App\Http\Controllers\KartuSiswaController::class, 'myCard'
     ])->name('siswa.kartu');
 });
+// ======================================
+// FITUR SCANNER ABSENSI - SAID ALWI
+// ======================================
+
+Route::middleware(['auth', 'role:operator'])
+    ->group(function () {
+
+        // Halaman scanner QR Code
+        Route::get('/operator/scanner', [
+            \App\Http\Controllers\ScannerController::class,
+            'index'
+        ])->name('operator.scanner');
+
+        // Verifikasi token QR siswa
+        Route::post('/operator/scanner/verify', [
+            \App\Http\Controllers\ScannerController::class,
+            'verify'
+        ])->middleware('throttle:60,1')
+          ->name('operator.scanner.verify');
+
+    });
+    // ======================================
+// ABSENSI MASUK DAN PULANG SISWA
+// ======================================
+
+Route::middleware(['auth', 'role:operator'])
+    ->group(function () {
+
+        Route::post('/operator/absensi', [
+            \App\Http\Controllers\AttendanceController::class,
+            'store'
+        ])->middleware('throttle:60,1')
+          ->name('operator.absensi.store');
+
+    });

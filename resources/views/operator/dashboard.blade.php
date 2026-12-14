@@ -95,7 +95,178 @@
 
     </div>
 
-    <!-- Form tambah siswa -->
+    <!-- Integrasi sistem absensi Alwi -->
+
+@php
+    $statsAbsensi = \App\Discipline::todayStats();
+    $aktivitas = \App\Discipline::recentActivities();
+@endphp
+
+<section class="content attendance-section">
+
+    <div class="attendance-header">
+
+        <div>
+
+            <h2>Absensi Hari Ini</h2>
+
+            <p class="description">
+                Pantau kehadiran dan perizinan siswa.
+            </p>
+
+        </div>
+
+        <a href="{{ route('operator.scanner') }}"
+           class="btn-scanner">
+
+            Buka Scanner QR
+
+        </a>
+
+    </div>
+
+    <div class="attendance-grid">
+
+        <div class="attendance-card green">
+
+            <p>Tepat Waktu</p>
+
+            <h2>
+                {{ $statsAbsensi['tepat_waktu'] }}
+            </h2>
+
+            <small>Siswa</small>
+
+        </div>
+
+        <div class="attendance-card orange">
+
+            <p>Terlambat</p>
+
+            <h2>
+                {{ $statsAbsensi['terlambat'] }}
+            </h2>
+
+            <small>Siswa</small>
+
+        </div>
+
+        <div class="attendance-card blue">
+
+            <p>Sedang Izin</p>
+
+            <h2>
+                {{ $statsAbsensi['sedang_izin'] }}
+            </h2>
+
+            <small>Siswa</small>
+
+        </div>
+
+        <div class="attendance-card red">
+
+            <p>Lewat Batas Izin</p>
+
+            <h2>
+                {{ $statsAbsensi['lewat_batas'] }}
+            </h2>
+
+            <small>Siswa</small>
+
+        </div>
+
+        <div class="attendance-card gray">
+
+            <p>Belum Masuk</p>
+
+            <h2>
+                {{ $statsAbsensi['belum_masuk'] }}
+            </h2>
+
+            <small>Siswa</small>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Riwayat aktivitas absensi -->
+
+<section class="content activity-section">
+
+    <h2>Aktivitas Terbaru</h2>
+
+    <p class="description">
+        Sepuluh aktivitas terakhir siswa hari ini.
+    </p>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>No</th>
+                    <th>NIS</th>
+                    <th>Nama Siswa</th>
+                    <th>Kelas</th>
+                    <th>Aktivitas</th>
+                    <th>Waktu</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @forelse ($aktivitas as $activity)
+
+                    <tr>
+
+                        <td>{{ $loop->iteration }}</td>
+
+                        <td>{{ $activity->username }}</td>
+
+                        <td>{{ $activity->name }}</td>
+
+                        <td>{{ $activity->class_name }}</td>
+
+                        <td>
+                            <span class="activity-badge">
+                                {{ $activity->activity }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ \Carbon\Carbon::parse(
+                                $activity->recorded_at
+                            )->format('H:i:s') }} WITA
+                        </td>
+
+                    </tr>
+
+                @empty
+
+                    <tr>
+
+                        <td colspan="6" class="empty">
+                            Belum ada aktivitas absensi hari ini.
+                        </td>
+
+                    </tr>
+
+                @endforelse
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- Form tambah siswa -->
 <section class="content tambah-siswa">
 
     <h2>Tambah Siswa</h2>
