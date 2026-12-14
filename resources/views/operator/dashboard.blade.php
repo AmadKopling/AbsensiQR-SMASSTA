@@ -275,6 +275,7 @@
                         <th>Nama Siswa</th>
                         <th>Kelas</th>
                         <th>Status QR</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
 
@@ -312,12 +313,31 @@
 
                             </td>
 
+                            <td>
+
+                                @if ($item->qr_token)
+
+                                    <a href="{{ route('operator.siswa.kartu', $item->id) }}"
+                                       class="btn-qr">
+                                        Lihat QR
+                                    </a>
+
+                                @else
+
+                                    <span class="qr-disabled">
+                                        Tidak tersedia
+                                    </span>
+
+                                @endif
+
+                            </td>
+
                         </tr>
 
                     @empty
 
                         <tr>
-                            <td colspan="5" class="empty">
+                            <td colspan="6" class="empty">
                                 Data siswa tidak ditemukan.
                             </td>
                         </tr>

@@ -422,3 +422,41 @@ tbody tr:hover {
         width: 100%;
     }
 }
+/* Tombol lihat QR siswa */
+
+.btn-qr {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #166534;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.btn-qr:hover {
+    background: #14532d;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+.btn-qr:active {
+    transform: translateY(0);
+}
+
+.qr-disabled {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+@media (max-width: 768px) {
+    .btn-qr {
+        font-size: 11px;
+        padding: 7px 12px;
+    }
+}
