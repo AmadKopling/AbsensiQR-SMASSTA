@@ -211,7 +211,7 @@
             Cari siswa berdasarkan nama, NIS atau kelas.
         </p>
 
-        @if ($errors->any())
+        @if ($errors->hasAny(['search', 'kelas']))
 
             <p role="alert">
                 {{ $errors->first() }}
