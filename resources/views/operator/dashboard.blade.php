@@ -95,7 +95,113 @@
 
     </div>
 
-    <!-- Daftar siswa -->
+    <!-- Form tambah siswa -->
+<section class="content tambah-siswa">
+
+    <h2>Tambah Siswa</h2>
+
+    <p class="description">
+        Daftarkan akun siswa baru untuk menggunakan sistem absensi.
+    </p>
+
+    @if (session('success'))
+        <div class="alert-success" role="status">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <form action="{{ route('operator.siswa.store') }}"
+          method="POST">
+
+        @csrf
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="name">Nama Siswa</label>
+
+                <input type="text"
+                       id="name"
+                       name="name"
+                       value="{{ old('name') }}"
+                       placeholder="Masukkan nama lengkap"
+                       maxlength="80"
+                       required>
+
+                @error('name')
+                    <small class="error-text">{{ $message }}</small>
+                @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="nis">NIS</label>
+
+                <input type="text"
+                       id="nis"
+                       name="nis"
+                       value="{{ old('nis') }}"
+                       placeholder="Contoh 26004"
+                       inputmode="numeric"
+                       maxlength="30"
+                       required>
+
+                @error('nis')
+                    <small class="error-text">{{ $message }}</small>
+                @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="class_name">Kelas</label>
+
+                <input type="text"
+                       id="class_name"
+                       name="class_name"
+                       value="{{ old('class_name') }}"
+                       placeholder="Contoh X-A"
+                       maxlength="30"
+                       required>
+
+                @error('class_name')
+                    <small class="error-text">{{ $message }}</small>
+                @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="password">Kata Sandi</label>
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Minimal 8 karakter"
+                       autocomplete="new-password"
+                       minlength="8"
+                       maxlength="64"
+                       required>
+
+                @error('password')
+                    <small class="error-text">{{ $message }}</small>
+                @enderror
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn btn-simpan">
+                + Simpan Siswa
+            </button>
+
+            <button type="reset" class="btn btn-batal">
+                Reset Form
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+<!-- Daftar siswa -->
 
     <section class="content">
 
